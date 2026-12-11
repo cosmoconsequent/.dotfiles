@@ -115,11 +115,7 @@ return {
       })
 
       local servers = {
-        clangd = {
-          init_options = {
-            fallbackFlags = { "-std=c23", "-std=c++23" },
-          },
-        },
+        clangd = {},
         neocmake = {},
         -- rust-analyzer is managed by rustaceanvim
         gopls = {},
@@ -136,8 +132,14 @@ return {
         },
         bashls = {},
         tsc = {},
-        html = {},
-        cssls = {},
+        superhtml = {},
+        cssls = {
+          settings = {
+            css = {
+              validate = false, -- biome lints css; cssls rules largely overlap
+            },
+          },
+        },
         jsonls = {
           settings = {
             json = {

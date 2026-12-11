@@ -16,7 +16,7 @@ local formatters_by_ft = {
   typescript = { "biome-check" },
   javascriptreact = { "biome-check" },
   typescriptreact = { "biome-check" },
-  html = { lsp_format = "prefer" },
+  html = { "biome-check" },
   css = { "biome-check" },
   json = { "biome-check" },
   jsonc = { "biome-check" },
@@ -72,12 +72,15 @@ return {
             "2",
           },
         },
-        -- 2-space indent for config-less projects; a project biome.json overrides
+        -- biome defaults for config-less projects; project biome.json[c] overrides
         ["biome-check"] = {
           args = function(_, ctx)
             local args = { "check", "--write", "--stdin-file-path", ctx.filename }
             if not vim.fs.root(ctx.filename, { "biome.json", "biome.jsonc" }) then
               table.insert(args, 2, "--indent-style=space")
+              if vim.bo[ctx.buf].filetype == "html" then
+                table.insert(args, 2, "--html-formatter-enabled=true")
+              end
             end
             return args
           end,

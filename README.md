@@ -33,7 +33,7 @@ Unix keys in the terminal, Vim keys everywhere else.
 | Lua | `lua_ls` | `lua_ls` | `stylua` | | |
 | Bash | `bashls` | `shellcheck` | `shfmt` | | |
 | JS / JSX / TS / TSX | `tsc` | `biome` | `biome` | `js-debug-adapter` | `jest` / `vitest` |
-| HTML | `html` | `html` | `html` | | |
+| HTML | `superhtml` | `biome` | `biome` | | |
 | CSS | `cssls` | `biome` | `biome` | | |
 | JSON | `jsonls` | `biome` | `biome` | | |
 | Protobuf | `buf_ls` | `buf_ls` | `buf` | | |
@@ -43,14 +43,17 @@ Unix keys in the terminal, Vim keys everywhere else.
 | Terraform / OpenTofu | `tofu_ls` | `tflint` | `tofu` | | |
 | Markdown | `marksman` | `markdownlint-cli2` | `markdownlint-cli2` | | |
 
-Most LSP servers are mason-managed. System-installed exceptions: C/C++, Rust, Protobuf, TOML.
+Most language servers are mason-managed.\
+System-installed exceptions: C/C++, Rust, Protobuf, TOML.
 
-Mason LSP servers which also provide diagnostics or formatting: CMake (diag), Lua (diag), HTML (diag, format).\
-Remaining linters and formatters are system-installed.
+Diagnostics covered by mason-managed language servers: CMake, Lua.\
+Remaining diagnostics, linters and formatters are system-installed.
 
-Most debug servers are mason-managed or project-installed / on-demand. System-installed exception: C/C++.
+Most debug servers are mason-managed or project-installed / on-demand.\
+System-installed exception: C/C++.
 
-Project-installed test frameworks / runners: C/C++, Python, JS / JSX / TS / TSX. System-installed: Rust, Go.
+Project-installed test frameworks / runners: C/C++, Python, JS / JSX / TS / TSX.\
+System-installed: Rust, Go.
 
 ## Installation
 

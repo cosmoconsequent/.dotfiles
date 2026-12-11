@@ -18,7 +18,10 @@ return {
     config = function()
       require("neotest").setup({
         adapters = {
-          require("neotest-gtest").setup({}),
+          require("neotest-gtest").setup({
+            debug_adapter = "lldb-dap",
+            mappings = { configure = "C" },
+          }),
           require("rustaceanvim.neotest"),
           require("neotest-golang"),
           require("neotest-python"),

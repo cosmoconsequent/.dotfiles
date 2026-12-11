@@ -34,7 +34,8 @@ return {
       -- c/c++
       dap.adapters["lldb-dap"] = {
         type = "executable",
-        command = "lldb-dap",
+        command = vim.fn.exepath("lldb-dap"),
+        options = { initialize_timeout_sec = 10 },
       }
 
       local input_program = function()
@@ -49,6 +50,7 @@ return {
           program = input_program,
           cwd = "${workspaceFolder}",
           console = "integratedTerminal",
+          env = { ASAN_OPTIONS = "detect_leaks=0" }, -- LSan needs ptrace, which debugger already holds
         },
         {
           name = "Launch file (args)",
@@ -60,6 +62,7 @@ return {
           end,
           cwd = "${workspaceFolder}",
           console = "integratedTerminal",
+          env = { ASAN_OPTIONS = "detect_leaks=0" }, -- LSan needs ptrace, which debugger already holds
         },
         {
           name = "Attach to process",
@@ -89,6 +92,8 @@ return {
       require("dap-python").setup("uv")
 
       -- js / ts
+      local skip_files = { "<node_internals>/**", "**/node_modules/**" }
+
       dap.adapters["pwa-node"] = {
         type = "server",
         host = "localhost",
@@ -108,6 +113,7 @@ return {
           request = "launch",
           program = "${file}",
           cwd = "${workspaceFolder}",
+          skipFiles = skip_files,
         },
         {
           name = "Attach to process",
@@ -116,6 +122,7 @@ return {
           processId = function()
             return require("dap.utils").pick_process({ filter = "node" })
           end,
+          skipFiles = skip_files,
         },
         {
           name = "Launch Chrome (port 5173)",
@@ -124,6 +131,7 @@ return {
           url = "http://localhost:5173",
           webRoot = "${workspaceFolder}",
           sourceMaps = true,
+          skipFiles = skip_files,
         },
         -- google-chrome-stable --remote-debugging-port=9222 --user-data-dir=/tmp/chrome-debug
         {
@@ -133,6 +141,7 @@ return {
           port = 9222,
           webRoot = "${workspaceFolder}",
           sourceMaps = true,
+          skipFiles = skip_files,
         },
       }
 
@@ -232,14 +241,14 @@ return {
         function()
           require("dap").down()
         end,
-        desc = "[D]ebug: [D]own",
+        desc = "[D]ebug: down",
       },
       {
         "<leader>dk",
         function()
           require("dap").up()
         end,
-        desc = "[D]ebug: [U]p",
+        desc = "[D]ebug: up",
       },
       {
         "<leader>dh",
@@ -283,6 +292,13 @@ return {
           require("dap").terminate()
         end,
         desc = "[D]ebug: [T]erminate",
+      },
+      {
+        "<leader>dd",
+        function()
+          require("dap").disconnect()
+        end,
+        desc = "[D]ebug: [D]isconnect",
       },
       {
         "<leader>du",

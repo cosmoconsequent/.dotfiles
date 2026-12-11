@@ -11,13 +11,15 @@ return {
   -- mason --
   -- cmake: neocmake
   -- lua: lua_ls
-  -- html: html
 
   {
     "mfussenegger/nvim-lint",
     event = { "BufReadPre", "BufNewFile" },
     config = function()
       local lint = require("lint")
+
+      require("fix.biomejs")(lint)
+
       lint.linters_by_ft = {
         go = { "golangcilint" },
         python = { "ruff" },
@@ -25,6 +27,7 @@ return {
         typescript = { "biomejs" },
         javascriptreact = { "biomejs" },
         typescriptreact = { "biomejs" },
+        html = { "biomejs" },
         css = { "biomejs" },
         json = { "biomejs" },
         jsonc = { "biomejs" },
