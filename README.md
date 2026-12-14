@@ -81,3 +81,12 @@ Or macOS:
 ```sh
 config checkout macos
 ```
+
+## License
+
+[MIT](LICENSE), except files whose headers say otherwise
+
+## Acknowledgements
+
+Neovim config started from [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim) (MIT)\
+Kanagawa color scheme from [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim) (Tommaso Laurenzi, MIT)
