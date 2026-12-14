@@ -1,3 +1,9 @@
+# Based on the Sway sample config.
+# SPDX-FileCopyrightText: 2016-2017 Drew DeVault
+# SPDX-FileCopyrightText: 2025 cosmoconsequent
+# SPDX-License-Identifier: MIT
+# See ~/.config/dotfiles/LICENSES/MIT.txt
+
 # Read `man 5 sway` for a complete reference.
 
 ### Variables

@@ -1,3 +1,9 @@
+-- Based on the Hyprland sample config.
+-- SPDX-FileCopyrightText: 2022-2026 vaxerski
+-- SPDX-FileCopyrightText: 2025 cosmoconsequent
+-- SPDX-License-Identifier: BSD-3-Clause
+-- See ~/.config/dotfiles/LICENSES/BSD-3-Clause.txt
+
 ------------------
 ---- MONITORS ----
 ------------------
@@ -220,5 +226,6 @@ hl.window_rule({
   no_focus = true,
 })
 
+-- stylua: ignore
 -- Added by hyprmoncfg: its generated monitor rules load last, so nothing before this can override the applied layout.
 do local path = os.getenv("HOME") .. "/.config/hypr/hyprmoncfg-monitors.lua"; local file = io.open(path, "r"); if file then file:close(); dofile(path) end end
