@@ -55,10 +55,18 @@ vim.filetype.add({
   },
 })
 
+local grp = vim.api.nvim_create_augroup("highlight-text-post", { clear = true })
+
 vim.api.nvim_create_autocmd("TextYankPost", {
-  desc = "Highlight when yanking (copying) text",
-  group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+  group = grp,
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op({ higroup = "Search" })
+  end,
+})
+
+vim.api.nvim_create_autocmd("TextPutPost", {
+  group = grp,
+  callback = function()
+    vim.hl.hl_op({ higroup = "DiffAdd" })
   end,
 })
