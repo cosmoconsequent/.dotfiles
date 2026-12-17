@@ -12,7 +12,6 @@ return {
       "mrcjkb/rustaceanvim",
       "fredrikaverpil/neotest-golang",
       "nvim-neotest/neotest-python",
-      "nvim-neotest/neotest-jest",
       "marilari88/neotest-vitest",
     },
     config = function()
@@ -23,9 +22,8 @@ return {
             mappings = { configure = "C" },
           }),
           require("rustaceanvim.neotest"),
-          require("neotest-golang"),
+          require("neotest-golang")({}),
           require("neotest-python"),
-          require("neotest-jest"),
           require("neotest-vitest"),
         },
       })

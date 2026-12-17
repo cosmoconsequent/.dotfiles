@@ -32,7 +32,7 @@ Unix keys in the terminal, Vim keys everywhere else.
 | Python | `pyrefly` | `ruff` | `ruff` | `debugpy` | `pytest` |
 | Lua | `lua_ls` | `lua_ls` | `stylua` | | |
 | Bash | `bashls` | `shellcheck` | `shfmt` | | |
-| JS / JSX / TS / TSX | `tsc` | `biome` | `biome` | `js-debug-adapter` | `jest` / `vitest` |
+| JS / JSX / TS / TSX | `tsc` | `biome` | `biome` | `js-debug-adapter` | `vitest` |
 | HTML | `superhtml` | `biome` | `biome` | | |
 | CSS | `cssls` | `biome` | `biome` | | |
 | JSON | `jsonls` | `biome` | `biome` | | |
