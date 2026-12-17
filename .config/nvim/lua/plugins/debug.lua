@@ -32,10 +32,27 @@ return {
       })
 
       -- c/c++
+      -- uv.spawn takes env as a list of "KEY=value" strings
+      local function spawn_env(overrides)
+        local list = {}
+        for k, v in pairs(vim.tbl_extend("force", vim.uv.os_environ(), overrides)) do
+          list[#list + 1] = k .. "=" .. v
+        end
+        return list
+      end
+
       dap.adapters["lldb-dap"] = {
         type = "executable",
         command = vim.fn.exepath("lldb-dap"),
-        options = { initialize_timeout_sec = 10 },
+        options = {
+          initialize_timeout_sec = 10,
+          -- runInTerminal makes lldb-dap fetch debuginfod symbols for its own libs,
+          -- totalling >1GB for LLVM which typically outlasts the launcher handshake;
+          -- DEBUGINFOD_URLS=/dev/null uses cached symbols only (https://wiki.archlinux.org/title/Debuginfod),
+          -- so cache a program's library symbols to step into them (and rerun after library upgrades),
+          -- for instance: DEBUGINFOD_TIMEOUT=1800 lldb -b -o 'b main' -o run -o kill -- ./a.out
+          env = spawn_env({ DEBUGINFOD_URLS = "/dev/null" }),
+        },
       }
 
       local input_program = function()
